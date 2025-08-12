@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fourier Epicycle Visualizer</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <div class="controls">
+      <h2>Fourier Epicycle Controls</h2>
+      
+      <div class="control-group">
+        <h3>Amplitudes</h3>
+        <div class="slider-container">
+          <label for="J">J (First amplitude):</label>
+          <input type="range" id="J" min="0" max="10" step="0.1" value="4.3">
+          <span id="J-value">4.3</span>
+        </div>
+        
+        <div class="slider-container">
+          <label for="K">K (Second amplitude):</label>
+          <input type="range" id="K" min="0" max="10" step="0.1" value="1.9">
+          <span id="K-value">1.9</span>
+        </div>
+        
+        <div class="slider-container">
+          <label for="L">L (Third amplitude):</label>
+          <input type="range" id="L" min="0" max="10" step="0.1" value="2.2">
+          <span id="L-value">2.2</span>
+        </div>
+      </div>
+      
+      <div class="control-group">
+        <h3>Frequencies</h3>
+        <div class="slider-container">
+          <label for="a">a (First frequency):</label>
+          <input type="range" id="a" min="-20" max="20" step="1" value="5">
+          <span id="a-value">5</span>
+        </div>
+        
+        <div class="slider-container">
+          <label for="b">b (Second frequency):</label>
+          <input type="range" id="b" min="-20" max="20" step="1" value="-1">
+          <span id="b-value">-1</span>
+        </div>
+        
+        <div class="slider-container">
+          <label for="c">c (Third frequency):</label>
+          <input type="range" id="c" min="-20" max="20" step="1" value="-17">
+          <span id="c-value">-17</span>
+        </div>
+      </div>
+      
+      <div class="control-group">
+        <h3>Animation Mode</h3>
+        <div class="toggle-container">
+          <label>
+            <input type="radio" name="mode" value="canvas-rotate" checked>
+            Canvas rotating, K segment still
+          </label>
+          <label>
+            <input type="radio" name="mode" value="segment-rotate">
+            Canvas still, J segment rotating
+          </label>
+        </div>
+      </div>
+      
+      <div class="control-group">
+        <h3>Export</h3>
+        <button id="export-btn">Export HTML</button>
+        <button id="reset-btn">Reset to Default</button>
+      </div>
+      
+      <div class="equation-display">
+        <h3>Current Equation:</h3>
+        <div id="equation">z(t) = 4.3e^(i·5π/180·t) + 1.9e^(-1π/180·t) + 2.2e^(-17π/180·t)</div>
+      </div>
+    </div>
+    
+    <div class="visualization">
+      <canvas id="canvas"></canvas>
+    </div>
+  </div>
+  
+  <script src="script.js"></script>
+</body>
+</html>

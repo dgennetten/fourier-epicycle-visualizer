@@ -1,0 +1,38 @@
+.fourier-visualizer {
+  display: flex;
+  height: 100vh;
+  background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+  color: #fff;
+}
+
+.controls-panel {
+  width: 400px;
+  min-width: 400px;
+  background: rgba(0, 0, 0, 0.8);
+  backdrop-filter: blur(10px);
+  border-right: 2px solid rgba(255, 255, 255, 0.1);
+  overflow-y: auto;
+}
+
+.canvas-panel {
+  flex: 1;
+  position: relative;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .fourier-visualizer {
+    flex-direction: column;
+  }
+  
+  .controls-panel {
+    width: 100%;
+    min-width: 100%;
+    height: auto;
+    max-height: 50vh;
+  }
+  
+  .canvas-panel {
+    height: 50vh;
+  }
+}
